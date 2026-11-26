@@ -567,7 +567,7 @@ export function AppShell() {
           {insert?.kind === 'genealogy' && <GenealogyGatefold key={'gen' + insert.id} focus={focusOf} />}
           {(insert?.kind === 'timeline' || overlay?.kind === 'timeline') && <TimelineStrip key="timeline" />}
           {overlay?.kind === 'settings' && <SettingsPanel key="settings" />}
-          {overlay?.kind === 'contents' && <Contents key="contents" tab={overlay.tab} book={overlay.book} />}
+          {overlay?.kind === 'contents' && <Contents key={'contents' + (overlay.division ?? '')} tab={overlay.tab} book={overlay.book} division={overlay.division} />}
           {overlay?.kind === 'search' && <SearchSheet key="search" q={overlay.q} />}
           {overlay?.kind === 'verse' && <VerseSheet key={'vs' + overlay.ref} verseRef={overlay.ref} />}
           {overlay?.kind === 'compare' && <CompareSheet key={'cmp' + overlay.ref} verseRef={overlay.ref} />}

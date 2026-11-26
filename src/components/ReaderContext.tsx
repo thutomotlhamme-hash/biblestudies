@@ -14,7 +14,7 @@ export type Overlay =
   | { kind: 'insert'; id: string; focus?: string }
   | { kind: 'timeline'; focus?: string }
   | { kind: 'settings' }
-  | { kind: 'contents'; tab?: 'books' | 'bookmarks' | 'recent' | 'journey'; book?: string }
+  | { kind: 'contents'; tab?: 'books' | 'bookmarks' | 'recent' | 'journey'; book?: string; division?: string }
   | { kind: 'search'; q?: string }
   | { kind: 'verse'; ref: VerseRef }
   | { kind: 'compare'; ref: VerseRef }

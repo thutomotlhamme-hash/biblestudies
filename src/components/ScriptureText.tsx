@@ -137,6 +137,11 @@ export const Verse = memo(function Verse({ verse, hits, italics, linkPlaces, dro
           ),
         ])}
       </span>
+      {verse.text === '' && (
+        <span className="omitted-verse" data-testid="omitted-verse" title="Supplementary — not Scripture">
+          not in this translation’s text (given in its footnotes) — tap the number to compare
+        </span>
+      )}
       {hasNote && <span className="note-mark" aria-label="You have a note on this verse" />}{' '}
     </span>
   );

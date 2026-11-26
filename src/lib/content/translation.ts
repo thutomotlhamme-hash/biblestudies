@@ -58,6 +58,8 @@ export interface TranslationAdapter {
   chapterVerses(book: string, chapter: number): Verse[];
   /** Words the translators supplied (printed in italics in the KJV), as character ranges. */
   italics(ref: VerseRef): [number, number][] | undefined;
+  /** A title the translation prints above a chapter (the Psalm titles), if it keeps them apart from verse 1. */
+  title?(book: string, chapter: number): string | undefined;
 }
 
 interface BookFile {
@@ -65,6 +67,7 @@ interface BookFile {
   book: string;
   chapters: string[][];
   italics?: Record<string, [number, number][]>;
+  titles?: Record<string, string>;
 }
 
 /** Reads the static per-book JSON files produced by scripts/pipeline/scripture.py. */
@@ -107,6 +110,10 @@ export class StaticFileTranslationAdapter implements TranslationAdapter {
   async getVerse(ref: VerseRef) {
     await this.loadBook(parseRef(ref).book);
     return this.verse(ref);
+  }
+
+  title(book: string, chapter: number) {
+    return this.books.get(book)?.titles?.[String(chapter)];
   }
 
   verse(ref: VerseRef): Verse {

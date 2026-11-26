@@ -10,6 +10,7 @@ licensed separately. Nothing supplementary is ever stored inside a Scripture fil
 | King James Version (1769 standard text) | thiagobodruk/bible `en_kjv.json`, verified word for word against scrollmapper/bible_databases `KJV.json` and Theographic Bible Metadata | Public domain outside the UK. **In the UK the KJV is under Crown letters patent** (Cambridge University Press) | 41 leaked marginal notes removed where two independent sources confirm the verse (logged in `text/kjv/manifest.json`); 25 edition variants kept as printed. Supplied words (italics) aligned from Theographic. Psalm superscriptions are missing from every source and are listed as a known gap. |
 | American Standard Version (1901) | scrollmapper/bible_databases `ASV.json` | Public domain | Whitespace normalisation only |
 | Young’s Literal Translation (1898) | scrollmapper/bible_databases `YLT.json` | Public domain | Whitespace normalisation only |
+| Berean Standard Bible (BSB, 2023) | eBible.org `engbsb` USFM | Public domain | Markup and the BSB's own section headings removed; 16 verses it gives only in footnotes (e.g. Matthew 17:21) kept empty and listed in its manifest; Psalm titles kept apart from verse 1, checksum-tested |
 | Darby (1890) | — | — | **Excluded** by the pipeline’s quality gate: the available source joins words in 3,239 verses (`translations-excluded.json`) |
 
 An authorised licensed translation is added by writing a `TranslationAdapter` and an entry in

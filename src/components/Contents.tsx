@@ -8,12 +8,14 @@ import { Sheet } from './Sheet';
 type Tab = 'books' | 'bookmarks' | 'recent' | 'journey';
 
 /** Contents — the whole Bible by testament, book, chapter and verse, with the reader's own ribbons and pencil marks. */
-export function Contents({ tab: initial, book: startBook }: { tab?: Tab; book?: string }) {
+export function Contents({ tab: initial, book: startBook, division }: { tab?: Tab; book?: string; division?: string }) {
   const { ed, state, goTo, close, update, chapter, open } = useReader();
   const [tab, setTab] = useState<Tab>(initial ?? 'books');
   const [pick, setPick] = useState<string | null>(null);
   const [book, setBook] = useState<string | null>(startBook ?? chapter.book.osis);
   const [jump, setJump] = useState('');
+  // opened from a thumb tab: only that part of the Bible, nothing to scroll past
+  const [only, setOnly] = useState<string | null>(division ?? null);
   const books = allBooks();
   const prevC = ed.chapters[chapter.index - 1];
   const nextC = ed.chapters[chapter.index + 1];
@@ -84,7 +86,7 @@ export function Contents({ tab: initial, book: startBook }: { tab?: Tab; book?: 
       {tab === 'books' && (
         <div data-testid="contents-books">
           <form
-            className="mb-3 flex gap-2"
+            className={`mb-3 gap-2 ${only ? 'hidden' : 'flex'}`}
             onSubmit={(e) => {
               e.preventDefault();
               const r = parseHumanRef(jump);
@@ -96,7 +98,7 @@ export function Contents({ tab: initial, book: startBook }: { tab?: Tab; book?: 
               Go
             </button>
           </form>
-          <div className="mb-4 flex items-center justify-between gap-2">
+          <div className={`mb-4 items-center justify-between gap-2 ${only ? 'hidden' : 'flex'}`}>
             <button type="button" className="btn-quiet -ml-2 px-2 text-[13.5px] italic" disabled={!prevC} onClick={() => prevC && go(prevC.ref)} data-testid="contents-prev">
               ← {prevC ? formatChapter(prevC.ref) : ''}
             </button>
@@ -104,10 +106,18 @@ export function Contents({ tab: initial, book: startBook }: { tab?: Tab; book?: 
               {nextC ? formatChapter(nextC.ref) : ''} →
             </button>
           </div>
-          {(['OT', 'NT'] as const).map((t) => (
+          {only && (
+            <div className="mb-3 flex items-baseline justify-between gap-2" data-testid="contents-division">
+              <h3 className="font-display text-[20px] tracking-[0.04em]">{only.replace('-', ' & ')}</h3>
+              <button type="button" className="btn-quiet -mr-2 px-2 text-[13px] italic" onClick={() => setOnly(null)} data-testid="contents-all-books">
+                All books →
+              </button>
+            </div>
+          )}
+          {(['OT', 'NT'] as const).filter((t) => !only || books.some((b) => b.testament === t && b.division === only)).map((t) => (
             <section key={t} className="mb-5">
-              <h3 className="label-caps text-[10px] text-[var(--bronze-deep)]">{t === 'OT' ? 'The Old Testament' : 'The New Testament'}</h3>
-              {[...new Set(books.filter((b) => b.testament === t).map((b) => b.division))].map((d) => (
+              {!only && <h3 className="label-caps text-[10px] text-[var(--bronze-deep)]">{t === 'OT' ? 'The Old Testament' : 'The New Testament'}</h3>}
+              {[...new Set(books.filter((b) => b.testament === t && (!only || b.division === only)).map((b) => b.division))].map((d) => (
                 <div key={d} className="mt-2">
                   <p className="supp text-[11.5px] italic text-[var(--ink-faint)]">{d}</p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
@@ -124,7 +134,7 @@ export function Contents({ tab: initial, book: startBook }: { tab?: Tab; book?: 
               ))}
             </section>
           ))}
-          <section className="mb-2" data-testid="contents-back">
+          <section className={only ? 'hidden' : 'mb-2'} data-testid="contents-back">
             <h3 className="label-caps text-[10px] text-[var(--bronze-deep)]">At the back</h3>
             <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               {(

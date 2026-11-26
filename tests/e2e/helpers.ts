@@ -11,7 +11,7 @@ function load(tr: string): Record<string, string> {
   }
   return out;
 }
-export const TEXT: Record<string, Record<string, string>> = { kjv: load('kjv'), asv: load('asv'), ylt: load('ylt') };
+export const TEXT: Record<string, Record<string, string>> = { kjv: load('kjv'), asv: load('asv'), ylt: load('ylt'), bsb: load('bsb') };
 export const KJV = TEXT.kjv;
 export const STORAGE_KEY = 'holy-bible.reader.v3';
 

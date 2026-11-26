@@ -52,9 +52,35 @@ describe.each(TRANSLATIONS.map((t) => [t.id]))('Scripture integrity: %s', (tr) =
   it('the text files hold Scripture only: no markup, no notes, no stray whitespace', () => {
     for (const b of BOOKS) {
       const f = json<Record<string, unknown>>(`text/${tr}/${b.osis}.json`);
-      expect(Object.keys(f).sort()).toEqual(tr === 'kjv' ? ['book', 'chapters', 'italics', 'translation'] : ['book', 'chapters', 'translation']);
+      const keys = Object.keys(f).sort();
+      // the KJV keeps its supplied words (italics); the BSB its Psalm titles, apart from verse 1
+      expect(keys).toEqual(tr === 'kjv' ? ['book', 'chapters', 'italics', 'translation'] : tr === 'bsb' && b.osis === 'Ps' ? ['book', 'chapters', 'titles', 'translation'] : ['book', 'chapters', 'translation']);
       for (const ch of f.chapters as string[][]) for (const v of ch) expect(v).not.toMatch(tr === 'kjv' ? /[<>{}[\]]|\s{2,}|^\s|\s$/ : /[<>{}]|\s{2,}|^\s|\s$/);
     }
+  });
+});
+
+describe('Berean Standard Bible', () => {
+  const bsb = text('bsb');
+  const m = json<{ licence: string; versification: { empty: string[]; moved: unknown[] }; titleChecksums: Record<string, string> }>('text/bsb/manifest.json');
+  it('is public domain, and known verses are verbatim', () => {
+    expect(m.licence).toBe('Public domain');
+    expect(bsb.get('John.3.16')).toBe('For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.');
+    expect(bsb.get('Gen.1.1')).toBe('In the beginning God created the heavens and the earth.');
+  });
+  it('the only empty verses are the sixteen the BSB gives in footnotes, each listed', () => {
+    const empty = [...bsb].filter(([, t]) => t === '').map(([r]) => r);
+    expect(empty).toEqual(m.versification.empty);
+    expect(empty).toHaveLength(16);
+    expect(empty).toContain('Matt.17.21');
+    expect(m.versification.moved).toEqual([]);
+  });
+  it('the Psalm titles stand apart from verse 1, checksum-tested', () => {
+    const ps = json<{ titles: Record<string, string> }>('text/bsb/Ps.json').titles;
+    expect(Object.keys(ps)).toHaveLength(116);
+    const sum = createHash('sha256').update(Object.keys(ps).map(Number).sort((a, z) => a - z).map((k) => `${k}\t${ps[k]}\n`).join('')).digest('hex');
+    expect(sum).toBe(m.titleChecksums.Ps);
+    expect(bsb.get('Ps.3.1')!.startsWith('O LORD')).toBe(true);
   });
 });
 

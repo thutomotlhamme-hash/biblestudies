@@ -25,7 +25,7 @@ export function ThumbIndex() {
         const first = allBooks().find((b) => b.division === d)!;
         const here = chapter.book.division === d;
         return (
-          <button key={d} type="button" className="thumb-tab" aria-current={here} title={d.replace('-', ' & ')} aria-label={`${d.replace('-', ' & ')}: open the contents`} onClick={() => open({ kind: 'contents', book: here ? chapter.book.osis : first.osis })} data-testid={`thumb-${first.osis}`}>
+          <button key={d} type="button" className="thumb-tab" aria-current={here} title={d.replace('-', ' & ')} aria-label={`${d.replace('-', ' & ')}: open the contents`} onClick={() => open({ kind: 'contents', division: d, book: here ? chapter.book.osis : first.osis })} data-testid={`thumb-${first.osis}`}>
             <span>{SHORT[d] ?? d}</span>
           </button>
         );

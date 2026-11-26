@@ -401,7 +401,8 @@ export class Library {
     if (!p) return 0;
     const kjv = this.translation.translation.id === 'kjv';
     const n = String(c.number);
-    const title = kjv && p.titles[n] ? p.titles[n].length + 60 : 0;
+    const t = this.titleOf(c.ref);
+    const title = t ? t.length + 60 : 0;
     const letters = kjv ? Object.keys(p.letters).filter((k) => k.startsWith(n + '.')).length * 70 : 0;
     const summary = this.showSummaries && p.summaries[n] ? Math.round(p.summaries[n].length * 0.85) + 80 : 0;
     return title + letters + summary;
@@ -409,8 +410,11 @@ export class Library {
 
   /** The Psalm title over a chapter (KJV only: other translations print it inside verse 1). */
   titleOf(chapter: ChapterRef): string | undefined {
-    if (this.translation.translation.id !== 'kjv') return undefined;
     const [b, n] = chapter.split('.');
+    // a translation that sets its Psalm titles apart (the BSB) gives its own; the KJV's come from print
+    const own = this.translation.title?.(b, Number(n));
+    if (own) return own;
+    if (this.translation.translation.id !== 'kjv') return undefined;
     return this.print.get(b)?.titles[n];
   }
 

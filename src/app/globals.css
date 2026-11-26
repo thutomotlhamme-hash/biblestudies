@@ -752,3 +752,11 @@ html,
 body {
   overscroll-behavior-x: none;
 }
+
+/* a verse a translation leaves out of its text (e.g. the BSB at Matthew 17:21): numbered, with a quiet note */
+.omitted-verse {
+  font-family: var(--font-display);
+  font-size: 0.78em;
+  font-style: italic;
+  color: var(--ink-faint);
+}
