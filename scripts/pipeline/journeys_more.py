@@ -42,6 +42,11 @@ FIGURES = [
         ('mount-hor-1', 'moab', ['Num.22.1'], E_, 'Pitched in the plains of Moab, by Jordan near Jericho'),
         ('moab', 'mount-nebo', ['Deut.34.1'], E_, 'Moses goes up unto the mountain of Nebo, and there dies'),
     ]),
+    ('birth-luke', 'The birth of Christ: Luke 2', 'gospel', 'jesus', 'Joseph and Mary, with the child', [
+        ('nazareth', 'bethlehem', ['Luke.2.4', 'Luke.2.5'], E_, 'Joseph goes up from Nazareth unto Bethlehem, the city of David, with Mary'),
+        ('bethlehem', 'jerusalem', ['Luke.2.22'], E_, 'They bring the child to Jerusalem, to present him to the Lord'),
+        ('jerusalem', 'nazareth', ['Luke.2.39'], E_, 'They return into Galilee, to their own city Nazareth'),
+    ]),
     ('jesus-life', 'Jesus: from Nazareth to the Ascension (four Gospels)', 'gospel', 'jesus', 'Jesus (with Joseph and Mary; then with the disciples)', [
         ('nazareth', 'bethlehem', ['Luke.2.4'], E_, 'Joseph goes up from Nazareth unto Bethlehem, with Mary'),
         ('bethlehem', 'jerusalem', ['Luke.2.22'], E_, 'They bring the child to Jerusalem, to present him to the Lord'),
@@ -149,6 +154,9 @@ PUBLISHED = {'author': AI, 'status': 'published', 'reviewedBy': 'Thuto Motlhamme
                      'its verses name the place reached, and name where it began or carry on from the stage before (otherwise the stage says so). '
                      'No route is drawn that Scripture does not give.'}
 
+# Added after that instruction: drafts until the owner reviews them.
+AWAITING_REVIEW = {'birth-luke'}
+
 # The people each existing journey belongs to, so a person's page can open it.
 PEOPLE_OF = {
     'abraham': ['abraham'], 'jacob': ['jacob'], 'joseph': ['joseph'], 'exodus': ['moses'], 'wilderness': ['moses'],
@@ -214,7 +222,8 @@ def main():
         jf['journeys'].append({'id': jid, 'name': name, 'era': era, 'origin': 'pipeline', 'added': MARK,
                                'people': [person] if person else [], 'segments': segments,
                                **draft(AI, 'The verses cited for each stage; locations from OpenBible.info', level='B')})
-        jf['journeys'][-1]['editorial'] = dict(PUBLISHED)
+        if jid not in AWAITING_REVIEW:
+            jf['journeys'][-1]['editorial'] = dict(PUBLISHED)
     if problems:
         print('PROBLEMS:\n  ' + '\n  '.join(problems))
         sys.exit(1)

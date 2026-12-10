@@ -32,6 +32,15 @@ describe('Deep Made Simple', () => {
     for (let c = 1; c <= 12; c++) expect(index.books.Gen).toContain(String(c));
     expect(index.books.Matt).toEqual(expect.arrayContaining(['1', '2']));
     expect(stories.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('covers Christmas: Luke 1–2, with the stories of what was promised and the one sent before', () => {
+    expect(index.books.Luke).toEqual(['1', '2']);
+    const ids = stories.map((s) => s.id);
+    expect(ids).toEqual(expect.arrayContaining(['story-christmas-promised', 'story-christmas-sent-before']));
+    const promised = stories.find((s) => s.id === 'story-christmas-promised');
+    for (const ref of ['Isa.7.14', 'Isa.9.7', 'Mic.5.2', '2Sam.7.12', 'Isa.11.10']) expect(promised.steps.map((s: any) => s.ref)).toContain(ref);
+    for (const s of stories) expect(s.editorial.status).toBe('draft');
     expect(items.some((i) => i.topic === 'place') && items.some((i) => i.topic === 'person') && items.some((i) => i.topic === 'word') && items.some((i) => i.kind === 'link')).toBe(true);
   });
 
@@ -75,7 +84,7 @@ describe('Deep Made Simple', () => {
   });
 
   it('research about a place or person names it in the verses it cites; words come from the original-language data', () => {
-    const books: Record<string, any> = { Gen: json('original/Gen.json'), Matt: json('original/Matt.json') };
+    const books: Record<string, any> = { Gen: json('original/Gen.json'), Matt: json('original/Matt.json'), Luke: json('original/Luke.json') };
     for (const i of items.filter((x) => x.kind === 'research')) {
       const named = i.claims[0];
       if (i.topic === 'word') {

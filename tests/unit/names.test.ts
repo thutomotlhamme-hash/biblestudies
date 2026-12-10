@@ -88,6 +88,15 @@ describe('journeys of the major figures', () => {
     // every journey of a person can be found from that person
     expect(journeys.filter((j) => j.people?.includes('moses')).map((j) => j.id)).toEqual(expect.arrayContaining(['exodus', 'wilderness', 'moses-life']));
   });
+
+  it('the birth of Christ: Luke 2 and Matthew 2, each its own journey; the new one a draft', () => {
+    const luke = byId.get('birth-luke');
+    expect(luke.name).toBe('The birth of Christ: Luke 2');
+    expect(luke.segments.map((s: any) => [s.from, s.to])).toEqual([['nazareth', 'bethlehem'], ['bethlehem', 'jerusalem'], ['jerusalem', 'nazareth']]);
+    expect(luke.segments.flatMap((s: any) => s.verses).every((r: string) => r.startsWith('Luke.2.'))).toBe(true);
+    expect(luke.editorial.status).toBe('draft');
+    expect(byId.get('jesus').name).toBe('The birth of Christ: Matthew 2');
+  });
 });
 
 describe('journeys, factual to Scripture', () => {
@@ -100,8 +109,10 @@ describe('journeys, factual to Scripture', () => {
       if (s.path) expect(s.path.length, s.id).toBeLessThanOrEqual(2);
     }
   });
-  it('published, with a named reviewer', () => {
-    for (const j of journeys) {
+  // Journeys added after the owner's instruction of 12 November wait as drafts for their review.
+  const AWAITING_REVIEW = new Set(['birth-luke']);
+  it('published, with a named reviewer (except new journeys awaiting review)', () => {
+    for (const j of journeys.filter((x) => !AWAITING_REVIEW.has(x.id))) {
       expect(j.editorial.status, j.id).toBe('published');
       expect(j.editorial.reviewedBy, j.id).toBeTruthy();
     }

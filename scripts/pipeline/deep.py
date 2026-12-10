@@ -35,7 +35,7 @@ VIDEOS = os.path.join(ROOT, 'content', 'meta', 'deep-videos.json')
 REVIEWS = os.path.join(ROOT, 'content', 'editorial', 'reviews.json')
 
 # The first reviewed set.
-SCOPE = {'Gen': range(1, 13), 'Matt': range(1, 3)}
+SCOPE = {'Gen': range(1, 13), 'Matt': range(1, 3), 'Luke': range(1, 3)}
 PER_CHAPTER = {'place': 4, 'person': 3, 'word': 3}
 
 PIPE = 'Content pipeline (Deep Made Simple)'

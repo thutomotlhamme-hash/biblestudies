@@ -68,11 +68,9 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
   const [everyPlace, setEveryPlace] = useState(false);
   const eraLayer = (journeys.find((j) => j.segments.some((s) => chapterOf(s.anchor) === chapter.ref)) ?? journeys.find((j) => j.era === chapter.era))?.id;
   const [active, setActive] = useState<string>(layer ?? eraLayer ?? journeys[0].id);
-  const [enabled, setEnabled] = useState<Set<string>>(() => {
-    const s = new Set<string>([layer ?? eraLayer ?? journeys[0].id]);
-    for (const j of journeys) if (j.segments.some((sg) => (sg.to && state.places[sg.to]) || (sg.from && state.places[sg.from]))) s.add(j.id);
-    return s;
-  });
+  // One journey at a time: the atlas opens on a single journey, clean. Others are added only when the
+  // reader switches their layer on to compare.
+  const [enabled, setEnabled] = useState<Set<string>>(() => new Set<string>([layer ?? eraLayer ?? journeys[0].id]));
   const activeJourney = journeys.find((j) => j.id === active) as Journey;
   const [idx, setIdx] = useState(() => Math.max(0, activeJourney.segments.findIndex((s) => s.id === segment)));
   const [mode, setMode] = useState<'segment' | 'all' | 'place'>(focusPlace && !segment ? 'place' : segment || layer || eraLayer ? 'segment' : 'all');
@@ -92,6 +90,15 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
     return () => ro.disconnect();
   }, [listView]);
   useEffect(() => play('unfold'), [play]);
+  // keep the chosen journey's tab in view in the row of layers
+  const chips = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = chips.current;
+    const el = row?.querySelector<HTMLElement>(`[data-layer="${active}"]`);
+    if (!row || !el) return;
+    const [r, e] = [row.getBoundingClientRect(), el.getBoundingClientRect()];
+    row.scrollTo({ left: row.scrollLeft + e.left - r.left - r.width / 2 + e.width / 2, behavior: reduced ? 'auto' : 'smooth' });
+  }, [active, reduced, listView]);
 
   const seg = activeJourney.segments[Math.min(idx, activeJourney.segments.length - 1)];
   // the clear band between the header and the card, as fractions of the sheet height
@@ -157,7 +164,7 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
   };
   const choose = (id: string) => {
     setActive(id);
-    setEnabled((s) => new Set(s).add(id));
+    setEnabled(new Set([id]));
     setIdx(0);
     setMode('segment');
     play('tap');
@@ -176,7 +183,7 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
   const km = pf && pt ? distanceKm(pf, pt) : null;
   const savedJourney = state.saved.journeys.includes(activeJourney.id);
   const placeName = (id: string | null, label?: string) => (id ? places.find((p) => p.id === id)?.name : label) ?? '';
-  const inActive = new Set(activeJourney.segments.flatMap((s) => [s.from, s.to]).filter(Boolean) as string[]);
+  const inActive = new Set((mode === 'all' ? journeys.filter((j) => enabled.has(j.id)) : [activeJourney]).flatMap((j) => j.segments.flatMap((s) => [s.from, s.to])).filter(Boolean) as string[]);
 
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center md:items-center" data-testid="journey-map">
@@ -196,7 +203,7 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
           <div className="flex items-start justify-between">
             <div>
               <p className="label-caps text-[var(--map-ink)] opacity-70">The Atlas</p>
-              <h2 className="font-display text-[24px] font-medium leading-tight text-[var(--map-ink)]">{mode === 'all' ? 'All journeys shown' : activeJourney.name}</h2>
+              <h2 className="font-display text-[24px] font-medium leading-tight text-[var(--map-ink)]">{mode === 'all' && enabled.size > 1 ? `${enabled.size} journeys shown` : activeJourney.name}</h2>
             </div>
             <div className="flex items-center">
               <button type="button" className="btn-quiet hidden px-2.5 text-[13px] italic sm:inline-flex" style={{ color: 'var(--map-ink)' }} onClick={() => setEveryPlace((v) => !v)} aria-pressed={everyPlace} data-testid="atlas-every-place">
@@ -216,12 +223,12 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
               </button>
             </div>
           </div>
-          <div className="scroll-quiet -mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Journey layers">
+          <div ref={chips} className="scroll-quiet -mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Journey layers">
             {journeys.map((j) => {
               const on = enabled.has(j.id);
               const isActive = j.id === active;
               return (
-                <span key={j.id} className="flex shrink-0 items-stretch overflow-hidden rounded-full border" style={{ borderColor: isActive ? 'var(--bronze-deep)' : 'color-mix(in srgb, var(--map-ink) 30%, transparent)' }}>
+                <span key={j.id} data-layer={j.id} className="flex shrink-0 items-stretch overflow-hidden rounded-full border" style={{ borderColor: isActive ? 'var(--bronze-deep)' : 'color-mix(in srgb, var(--map-ink) 30%, transparent)' }}>
                   <button type="button" role="switch" aria-checked={on} aria-label={`Show ${j.name} layer`} onClick={() => toggleLayer(j.id)} className="flex min-h-[34px] w-8 items-center justify-center" data-testid={`layer-toggle-${j.id}`}>
                     <span className="block h-2.5 w-2.5 rounded-full border" style={{ borderColor: 'var(--map-ink)', background: on ? (isActive ? 'var(--bronze-deep)' : 'var(--map-ink)') : 'transparent' }} />
                   </button>
@@ -236,7 +243,7 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
 
         {listView ? (
           <div className="scroll-quiet relative z-[2] flex-1 overflow-y-auto px-5 pb-10 md:px-8" data-testid="atlas-list">
-            {journeys.map((j) => (
+            {journeys.filter((j) => enabled.has(j.id)).map((j) => (
               <section key={j.id} className="mt-5">
                 <h3 className="label-caps text-[var(--map-ink)]">{j.name}</h3>
                 <ol className="mt-1">
@@ -389,9 +396,9 @@ function AtlasSheet({ layer, segment, focusPlace, map }: { layer?: string; segme
                         {isCur && <circle cx={xy[0]} cy={xy[1]} r={r * 2} fill="none" stroke="var(--bronze)" strokeWidth={1.2 * scale} />}
                         {met && <path d={`M${xy[0] + r * 2.2} ${xy[1] - r * 0.6}a${r * 2.2} ${r * 2.1} 0 1 0 ${-r * 0.4} ${r * 1.6}`} fill="none" stroke="var(--pencil)" strokeWidth={0.9 * scale} strokeLinecap="round" />}
                         <circle cx={xy[0]} cy={xy[1]} r={r} fill={met ? 'var(--map-ink)' : 'var(--map-land)'} stroke="var(--map-ink)" strokeWidth={1.1 * scale} />
-                        <text x={xy[0] + (left ? -r * 2.8 : r * 2.8)} y={xy[1] + r * 1.1} textAnchor={left ? 'end' : 'start'} className="map-label" style={{ fontSize: 13 * scale, fontWeight: isCur ? 600 : 500, letterSpacing: '0.06em', opacity: met || onRoute ? 1 : 0.7 }} paintOrder="stroke" stroke="var(--map-land)" strokeWidth={3 * scale}>
+                        {(onRoute || isCur || focusPlace === p.id || everyPlace) && <text x={xy[0] + (left ? -r * 2.8 : r * 2.8)} y={xy[1] + r * 1.1} textAnchor={left ? 'end' : 'start'} className="map-label" style={{ fontSize: 13 * scale, fontWeight: isCur ? 600 : 500, letterSpacing: '0.06em', opacity: met || onRoute ? 1 : 0.7 }} paintOrder="stroke" stroke="var(--map-land)" strokeWidth={3 * scale}>
                           {p.name}
-                        </text>
+                        </text>}
                       </g>
                     );
                   })}

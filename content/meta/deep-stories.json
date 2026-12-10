@@ -53,6 +53,43 @@
         { "ref": "Gen.11.31", "phrase": "they came unto Haran, and dwelt there", "link": { "kind": "word", "word": "Abram" } },
         { "ref": "Gen.12.4", "phrase": "So Abram departed", "link": { "kind": "word", "word": "Haran" } }
       ]
+    },
+    {
+      "id": "story-christmas-promised",
+      "title": "Christmas: what was promised",
+      "summary": "The words spoken to Mary and to Joseph, beside the passages of the prophets and of the promise to David that they share wording with, each linked to the one before it by the text.",
+      "chapters": ["Matt.1",  "Luke.1",  "Matt.2"],
+      "steps": [
+        {"ref": "Matt.1.23", "phrase": "Behold, a virgin shall be with child, and shall bring forth a son", "note": "Matthew 1:22 says this was spoken of the Lord by the prophet.", "link": {"kind": "start"}},
+        {"ref": "Isa.7.14", "phrase": "Behold, a virgin shall conceive, and bear a son", "link": {"kind": "connection", "id": "x-matt1-isaiah"}},
+        {"ref": "Luke.1.31", "phrase": "thou shalt conceive in thy womb, and bring forth a son", "note": "The angel Gabriel to Mary (Luke 1:26–30).", "link": {"kind": "word", "word": "conceive"}},
+        {"ref": "Luke.1.32", "phrase": "the Lord God shall give unto him the throne of his father David", "link": {"kind": "same-chapter"}},
+        {"ref": "Luke.1.33", "phrase": "of his kingdom there shall be no end", "link": {"kind": "same-chapter"}},
+        {"ref": "Isa.9.7", "phrase": "there shall be no end, upon the throne of David, and upon his kingdom", "note": "Isaiah 9:7 and Luke 1:32–33 share the words throne, David, kingdom and “no end”. Luke does not say he is quoting. Isaiah 9:6, the verse before, begins “For unto us a child is born”.", "link": {"kind": "word", "word": "kingdom"}},
+        {"ref": "2Sam.7.12", "phrase": "I will set up thy seed after thee", "note": "The word of the LORD to David, by Nathan the prophet (2 Samuel 7:4–5).", "link": {"kind": "word", "word": "kingdom"}},
+        {"ref": "2Sam.7.13", "phrase": "I will stablish the throne of his kingdom for ever", "link": {"kind": "same-chapter"}},
+        {"ref": "John.7.42", "phrase": "That Christ cometh of the seed of David, and out of the town of Bethlehem", "note": "Some of the people say this, asking “Hath not the scripture said”.", "link": {"kind": "word", "word": "seed", "with": "2Sam.7.12"}},
+        {"ref": "Matt.2.6", "phrase": "And thou Bethlehem, in the land of Juda", "note": "Matthew 2:5 says this is written by the prophet.", "link": {"kind": "word", "word": "Bethlehem"}},
+        {"ref": "Mic.5.2", "phrase": "But thou, Beth-lehem Ephratah", "link": {"kind": "connection", "id": "x-micah5"}},
+        {"ref": "Isa.11.1", "phrase": "there shall come forth a rod out of the stem of Jesse", "link": {"kind": "word", "word": "come forth"}},
+        {"ref": "Isa.11.10", "phrase": "there shall be a root of Jesse", "link": {"kind": "same-chapter"}},
+        {"ref": "Rom.15.12", "phrase": "Esaias saith, There shall be a root of Jesse", "note": "Paul names Esaias (Isaiah) as the one who says it.", "link": {"kind": "word", "word": "root of Jesse"}}
+      ]
+    },
+    {
+      "id": "story-christmas-sent-before",
+      "title": "Christmas: the one sent before",
+      "summary": "What was said of John at his birth, beside the words of Malachi and Isaiah it shares wording with, and the places in the Gospels that say those words are written.",
+      "chapters": ["Luke.1"],
+      "steps": [
+        {"ref": "Luke.1.17", "phrase": "he shall go before him in the spirit and power of Elias", "note": "The angel to Zacharias, of the son to be born to him (Luke 1:13).", "link": {"kind": "start"}},
+        {"ref": "Mal.4.6", "phrase": "he shall turn the heart of the fathers to the children", "note": "Malachi 4:5, the verse before, says “Behold, I will send you Elijah the prophet”.", "link": {"kind": "word", "word": "the fathers to the children"}},
+        {"ref": "Luke.1.76", "phrase": "thou shalt go before the face of the Lord to prepare his ways", "note": "Zacharias, filled with the Holy Ghost, to his son (Luke 1:67).", "link": {"kind": "word", "word": "go before", "with": "Luke.1.17"}},
+        {"ref": "Mal.3.1", "phrase": "Behold, I will send my messenger, and he shall prepare the way before me", "link": {"kind": "word", "word": "prepare"}},
+        {"ref": "Mark.1.2", "phrase": "Behold, I send my messenger before thy face", "note": "Mark says this is written in the prophets.", "link": {"kind": "word", "word": "messenger"}},
+        {"ref": "Luke.3.4", "phrase": "The voice of one crying in the wilderness, Prepare ye the way of the Lord", "note": "Luke says this is written in the book of the words of Esaias the prophet.", "link": {"kind": "word", "word": "way"}},
+        {"ref": "Isa.40.3", "phrase": "Prepare ye the way of the LORD", "link": {"kind": "word", "word": "Prepare ye the way"}}
+      ]
     }
   ]
 }

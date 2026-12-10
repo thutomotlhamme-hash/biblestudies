@@ -64,7 +64,7 @@ journeys = [
    J('dv1','bethlehem','hebron',['1Sam.16.13','2Sam.5.3'],'approximate','Anointed at Beth-lehem; made king in Hebron', travellers='David', note='The move to Hebron (2 Samuel 2:1) is outside these chapters.'),
    J('dv2','hebron','jerusalem',['2Sam.5.5','2Sam.5.6','2Sam.5.7'],'approximate','From Hebron to Jerusalem, the city of David', travellers='David and his men'),
  ]),
- dict(id='jesus', name='Matthew 2', era='gospel', segments=[
+ dict(id='jesus', name='The birth of Christ: Matthew 2', era='gospel', segments=[
    J('s1',None,'jerusalem',['Matt.2.1','Matt.2.2'],'approximate','From the east to Jerusalem', [[38.4,32.2],[36.6,31.95],[35.2354,31.778]], travellers='The wise men', fromLabel='from the east', style='direction'),
    J('s2','jerusalem','bethlehem',['Matt.2.8','Matt.2.9'],'explicit','Sent to Bethlehem', travellers='The wise men'),
    J('s3','bethlehem',None,['Matt.2.12'],'approximate','Home another way', [[35.2024,31.7054],[35.45,31.62],[36.2,31.35],[38.4,31.1]], travellers='The wise men', toLabel='into their own country another way', style='direction'),

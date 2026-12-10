@@ -149,6 +149,9 @@ export function Contents({ tab: initial, book: startBook, division }: { tab?: Ta
                   {label}
                 </button>
               ))}
+              <button type="button" className="btn-card col-span-2 sm:col-span-4" onClick={() => open({ kind: 'family' })} data-testid="open-plans">
+                {new Date().getMonth() === 11 ? 'Christmas: twenty-five readings' : 'Reading plans'}
+              </button>
             </div>
           </section>
         </div>

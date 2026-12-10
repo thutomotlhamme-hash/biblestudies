@@ -139,14 +139,19 @@ Add an editor: `insert into hb_editors (user_id, display_name, role) values ('<a
 The artifact preview cannot reach Supabase (its sandbox blocks outside requests); accounts work on the deployed site.
 
 **Family Mode.** Larger type, a quieter margin (explicit quotations and fulfilments only) and
-reading plans a household can follow. Scripture is never simplified or rewritten.
+reading plans a household can follow. Scripture is never simplified or rewritten. In December the
+Christmas plan comes first: twenty-five readings, one a day — the passages the New Testament itself
+says were spoken before (each note cites the verse that says so, or says plainly when the link is
+shared wording only), then the birth in Matthew and Luke, ending at John 1:14. Contents → *At the back*
+opens it. Notes are supplementary and draft.
 
 **Deep Made Simple — deep study, told plainly.** A supplementary layer, labelled *Supplementary —
 not Scripture* and stored in `public/data/study/deep/`, never inside a Scripture file. It covers
-Genesis 1–12 and Matthew 1–2 as the first set, all **draft** until a named human reviewer passes it.
+Genesis 1–12, Matthew 1–2 and Luke 1–2, all **draft** until a named human reviewer passes it.
 *Research* gives short plain notes on a chapter’s places, people and Hebrew/Greek words, built only
 from `study/` and `original/` data, each with its source. *Stories* walk through passages in order
-(Abram → Ruth → Matthew 2); each step shows the whole verse from the active translation and says why
+(Abram → Ruth → Matthew 2; at Christmas, *what was promised* — Isaiah 7, 9 and 11, 2 Samuel 7,
+Micah 5 — and *the one sent before* — Malachi 3–4, Isaiah 40); each step shows the whole verse from the active translation and says why
 it follows (later in the same chapter, a word standing in both verses, or an existing connection).
 *Links* tell the existing connections plainly with their own levels. Every claim cites its verse and
 carries a level — research: **1** stated in the verse · **2** read from the original-language text ·
@@ -180,6 +185,10 @@ the timeline's event titles (Theographic, CC BY-SA 4.0) placed where each event 
 (`scripts/pipeline/headings.py` → `study/headings.json`); chapters without an event get none. Draft.
 
 **Follow a person.** A person’s page lists every journey that is theirs and opens it on the atlas, stage by stage.
+
+**One journey at a time.** The atlas opens on a single journey, and choosing another shows that one
+alone; a second layer is drawn only when the reader switches it on to compare. The birth of Christ
+has two journeys, one for each Gospel's account (Luke 2; Matthew 2), not merged into one order.
 
 **Names you can tap.** People's names, like places, open their page in every translation: a name is
 marked where the translation spells it exactly as the KJV does, and nothing in the text changes. *Who is
