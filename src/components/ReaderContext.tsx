@@ -24,6 +24,7 @@ export type Overlay =
   | { kind: 'original'; chapter: ChapterRef; from: number; to: number }
   | { kind: 'aramaic'; focus?: string }
   | { kind: 'back'; tab?: 'concordance' | 'topics' | 'maps' | 'memory' }
+  | { kind: 'languages' }
   | { kind: 'book'; osis: string }
   | { kind: 'deep'; chapter: ChapterRef; verse?: number; tab?: 'research' | 'stories' | 'links'; story?: string }
   | null;

@@ -368,7 +368,7 @@ function PageLeaf({ leaf, onToggleChrome, onVerseInView, scrollRequest, side, gh
       className={`page grain relative h-full min-w-0 flex-1 overflow-hidden ${side === 'left' ? 'rounded-l-[3px]' : side === 'right' ? 'rounded-r-[3px]' : 'rounded-[3px]'}`}
       style={side === 'left' ? { boxShadow: 'inset -18px 0 24px -20px rgba(60,40,10,.35), var(--shadow-page)' } : side === 'right' ? { boxShadow: 'inset 18px 0 24px -20px rgba(60,40,10,.35), var(--shadow-page)' } : undefined}
       aria-label={`${book.name} ${range}. ${ed.translation.translation.name}.`}
-      lang="en"
+      lang={ed.translation.translation.language}
       data-page-side={ghost ? undefined : side}
     >
       <div

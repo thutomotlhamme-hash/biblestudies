@@ -13,8 +13,8 @@ export interface OfflineProgress {
  * Keep the whole Bible on the device: the chosen translation's text and the study layer, book by
  * book. The service worker stores every data file it serves, so fetching is enough.
  */
-export async function downloadForOffline(translation: string, onProgress: (p: OfflineProgress) => void) {
-  const files = [
+export async function downloadForOffline(translation: string, onProgress: (p: OfflineProgress) => void, textOnly = false) {
+  const files = textOnly ? [`text/${translation}/manifest.json`, ...allBooks().map((b) => `text/${translation}/${b.osis}.json`)] : [
     ...allBooks().flatMap((b) => [`text/${translation}/${b.osis}.json`, `study/books/${b.osis}.json`]),
     'study/places.json',
     'study/people.json',
@@ -46,4 +46,16 @@ export async function downloadForOffline(translation: string, onProgress: (p: Of
   await Promise.all([worker(), worker(), worker(), worker()]);
   p.done = true;
   onProgress({ ...p });
+}
+
+/** Whether a translation's whole text is already kept on this device (best effort: first and last book). */
+export async function isKept(translation: string): Promise<boolean> {
+  try {
+    if (typeof caches === 'undefined') return false;
+    const books = allBooks();
+    const hits = await Promise.all([books[0], books[books.length - 1]].map((b) => caches.match(dataUrl(`text/${translation}/${b.osis}.json`))));
+    return hits.every(Boolean);
+  } catch {
+    return false;
+  }
 }

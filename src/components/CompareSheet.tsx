@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { chapterOf, formatChapter, formatRef, parseRef } from '@/lib/content/refs';
-import { getTranslation, TRANSLATIONS } from '@/lib/content/translation';
+import { getTranslation, shelf } from '@/lib/content/translation';
 import type { Verse, VerseRef } from '@/lib/content/types';
 import { useReader } from './ReaderContext';
 import { Sheet } from './Sheet';
@@ -12,6 +12,7 @@ import { Sheet } from './Sheet';
  */
 export function CompareSheet({ verseRef }: { verseRef: VerseRef }) {
   const { state, updateSettings } = useReader();
+  const TRANSLATIONS = shelf(state.settings.languages ?? [], state.settings.translation);
   const [mode, setMode] = useState<'verse' | 'chapter'>('verse');
   const [pair, setPair] = useState<[string, string]>([state.settings.translation, TRANSLATIONS.find((t) => t.id !== state.settings.translation)!.id]);
   const [texts, setTexts] = useState<Record<string, Verse[]>>({});

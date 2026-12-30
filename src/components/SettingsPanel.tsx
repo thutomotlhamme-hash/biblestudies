@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from 'react';
 import { deviceVoice } from '@/lib/audio/audio';
 import { FEATURES } from '@/lib/features';
-import { TRANSLATIONS } from '@/lib/content/translation';
+import { GROUPS, groupOf, shelf } from '@/lib/content/translation';
 import { downloadForOffline, type OfflineProgress } from '@/lib/offline';
 import { account, useAccount } from '@/lib/sync/sync';
 import { FONT_SIZES, LINE_HEIGHTS, type MotionPref, type Theme } from '@/lib/state/reader-state';
@@ -227,15 +227,21 @@ export function SettingsPanel() {
 
       <Heading>Translation</Heading>
       <div role="radiogroup" aria-label="Translation" className="space-y-1">
-        {TRANSLATIONS.map((t) => (
-          <button key={t.id} type="button" role="radio" aria-checked={s.translation === t.id} onClick={() => updateSettings({ translation: t.id })} className="flex w-full items-baseline justify-between gap-3 rounded-[2px] border hairline px-3 py-2 text-left" style={{ borderColor: s.translation === t.id ? 'var(--bronze)' : undefined }} data-testid={`translation-${t.id}`}>
-            <span className="font-display text-[16px]">
-              {t.name} <span className="text-[12px] text-[var(--ink-faint)]">{t.abbreviation}</span>
+        {shelf(s.languages ?? [], s.translation).map((t, i, all) => (
+          <div key={t.id}>
+          {(i === 0 || groupOf(all[i - 1]) !== groupOf(t)) && <p className="label-caps pb-0.5 pt-2 text-[9.5px] text-[var(--ink-faint)]">{GROUPS.find((g) => g.id === groupOf(t))?.label}</p>}
+          <button type="button" role="radio" aria-checked={s.translation === t.id} onClick={() => updateSettings({ translation: t.id })} className="flex w-full items-baseline justify-between gap-3 rounded-[2px] border hairline px-3 py-2 text-left" style={{ borderColor: s.translation === t.id ? 'var(--bronze)' : undefined }} data-testid={`translation-${t.id}`}>
+            <span className="font-display text-[16px]" lang={t.language}>
+              {t.group ? `${t.languageName} · ${t.name}` : t.name} <span className="text-[12px] text-[var(--ink-faint)]">{t.abbreviation}</span>
             </span>
             <span className="supp shrink-0 text-[12px] italic">{t.year}</span>
           </button>
+          </div>
         ))}
       </div>
+      <button type="button" className="btn-quiet -ml-2 mt-1 px-2 text-[14px] italic" onClick={() => open({ kind: 'languages' })} data-testid="settings-open-languages">
+        Bibles in more languages →
+      </button>
       <p className="supp mt-2 text-[12.5px] leading-snug">{ed.translation.translation.copyright}</p>
       {s.translation === 'kjv' && (
         <Row label="Supplied words in italics (as printed in the KJV)">

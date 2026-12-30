@@ -20,6 +20,8 @@ export interface Settings {
   spread: boolean; // two-page spread on wide screens
   /** Scripture translation being read (an adapter id). */
   translation: string;
+  /** Bibles in more languages the reader has added to their shelf. */
+  languages: string[];
   /** Paragraph (book-like) or one verse per line. */
   layout: Layout;
   /** Show the words the KJV translators supplied in italics, as the printed KJV does. */
@@ -107,6 +109,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ambience: false,
   spread: true,
   translation: 'kjv',
+  languages: [],
   layout: 'paragraph',
   italics: false,
   legible: false,

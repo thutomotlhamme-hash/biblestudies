@@ -25,6 +25,7 @@ import { Contents } from './Contents';
 import { ContextInsert } from './ContextInsert';
 import { PersonSheet, PhraseSheet, PlaceSheet } from './Evidence';
 import { FamilyPanel } from './FamilyPanel';
+import { LanguagesSheet } from './LanguagesSheet';
 import { GenealogyGatefold } from './GenealogyGatefold';
 import { IconReturn } from './Icons';
 import { MyBible } from './MyBible';
@@ -574,6 +575,7 @@ export function AppShell() {
           {overlay?.kind === 'words' && <WordStudy key={'w' + overlay.ref} verseRef={overlay.ref} />}
           {overlay?.kind === 'mine' && <MyBible key="mine" tab={overlay.tab} />}
           {overlay?.kind === 'family' && <FamilyPanel key="family" />}
+          {overlay?.kind === 'languages' && <LanguagesSheet key="languages" />}
           {overlay?.kind === 'aramaic' && <AramaicSheet key="aramaic" focus={overlay.focus} />}
           {overlay?.kind === 'back' && <BackMatter key="back" tab={overlay.tab} />}
           {overlay?.kind === 'book' && <BookSheet key={'book' + overlay.osis} osis={overlay.osis} />}

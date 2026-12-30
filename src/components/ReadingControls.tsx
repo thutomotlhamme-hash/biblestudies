@@ -1,7 +1,7 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState, type ReactNode } from 'react';
-import { TRANSLATIONS } from '@/lib/content/translation';
+import { GROUPS, groupOf, shelf, TRANSLATIONS } from '@/lib/content/translation';
 import { formatChapter } from '@/lib/content/refs';
 import { pageForVerse } from '@/lib/content/repository';
 import { GlyphCompass, GlyphDeep, IconBookmark, IconChevron, IconContents, IconFocus, IconHeart, IconMap, IconOriginal, IconSearch, IconThread, IconTimeline, IconType } from './Icons';
@@ -84,8 +84,9 @@ export function ReadingControls({ visible, onHide }: { visible: boolean; onHide:
 
 /** The translation being read, switchable from the top bar. Each is shown exactly as published. */
 function TranslationSwitch() {
-  const { state, updateSettings, play } = useReader();
+  const { state, updateSettings, play, open: openOverlay } = useReader();
   const [open, setOpen] = useState(false);
+  const mine = shelf(state.settings.languages ?? [], state.settings.translation);
   const current = TRANSLATIONS.find((t) => t.id === state.settings.translation) ?? TRANSLATIONS[0];
   return (
     <div className="relative">
@@ -108,11 +109,12 @@ function TranslationSwitch() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.18 }}
-            className="sheet absolute left-1/2 top-[46px] z-40 w-[250px] rounded-[4px] border hairline p-1.5 shadow-lg"
+            className="sheet scroll-quiet absolute left-1/2 top-[46px] z-40 max-h-[70dvh] w-[270px] overflow-y-auto rounded-[4px] border hairline p-1.5 shadow-lg"
             style={{ x: '-50%' }}
           >
-            {TRANSLATIONS.map((t) => (
+            {mine.map((t, i) => (
               <li key={t.id} role="none">
+                {(i === 0 || groupOf(mine[i - 1]) !== groupOf(t)) && <p className="label-caps px-3 pb-0.5 pt-2 text-[9.5px] text-[var(--ink-faint)]">{GROUPS.find((g) => g.id === groupOf(t))?.label}</p>}
                 <button
                   type="button"
                   role="menuitemradio"
@@ -127,11 +129,16 @@ function TranslationSwitch() {
                   }}
                   data-testid={`switch-translation-${t.id}`}
                 >
-                  <span className="font-display text-[15px]">{t.name}</span>
+                  <span className="font-display text-[15px]" lang={t.language}>{t.group ? `${t.languageName} · ${t.name}` : t.name}</span>
                   <span className="font-display text-[12px] tracking-[0.1em] text-[var(--ink-faint)]">{t.abbreviation}</span>
                 </button>
               </li>
             ))}
+            <li role="none" className="mt-1 border-t hairline pt-1">
+              <button type="button" role="menuitem" className="flex w-full items-baseline justify-between rounded-[3px] px-3 py-2.5 text-left font-display text-[14.5px] italic hover:bg-[color-mix(in_srgb,var(--bronze)_10%,transparent)]" onClick={() => { setOpen(false); openOverlay({ kind: 'languages' }); }} data-testid="open-languages">
+                More languages… <span aria-hidden>→</span>
+              </button>
+            </li>
           </motion.ul>
         )}
       </AnimatePresence>

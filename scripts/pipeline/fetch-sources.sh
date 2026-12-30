@@ -22,4 +22,12 @@ if [ ! -d ebible-bsb/usfm ]; then mkdir -p ebible-bsb && curl -sSL -o ebible-bsb
 # cross-references (OpenBible.info, CC BY) and Nave's Topical Bible (BibleData, CC BY)
 if [ ! -s openbible/cross_references.txt ]; then mkdir -p openbible && curl -sSL -o openbible/x.zip https://a.openbible.info/data/cross-references.zip && unzip -q -o openbible/x.zip -d openbible; fi
 mkdir -p naves && [ -s naves/NavesTopicalDictionary.csv ] || curl -sSL -o naves/NavesTopicalDictionary.csv https://raw.githubusercontent.com/BradyStephenson/bible-data/main/NavesTopicalDictionary.csv
+# more languages (openly licensed; see scripture_more.py) and two public-domain files from Beblia
+mkdir -p more
+for t in zul nde sna nya swhonen yor ibo hausa poronbv deu1912 ita1927 hin2017 vie1934; do
+  [ -d "more/$t" ] || { curl -sSL -o "more/$t.zip" "https://ebible.org/Scriptures/${t}_usfm.zip" && unzip -q -o "more/$t.zip" -d "more/$t"; }
+done
+for f in Xhosa1920Bible.xml Tswana1890Bible.xml; do
+  [ -s "more/$f" ] || curl -sSL -o "more/$f" "https://raw.githubusercontent.com/Beblia/Holy-Bible-XML-Format/master/$f"
+done
 echo "sources ready in $D"

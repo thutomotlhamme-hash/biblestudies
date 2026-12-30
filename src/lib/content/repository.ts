@@ -404,7 +404,7 @@ export class Library {
     const t = this.titleOf(c.ref);
     const title = t ? t.length + 60 : 0;
     const letters = kjv ? Object.keys(p.letters).filter((k) => k.startsWith(n + '.')).length * 70 : 0;
-    const summary = this.showSummaries && p.summaries[n] ? Math.round(p.summaries[n].length * 0.85) + 80 : 0;
+    const summary = this.showSummaries && this.summaryOf(c.ref) ? Math.round(p.summaries[n].length * 0.85) + 80 : 0;
     return title + letters + summary;
   }
 
@@ -418,7 +418,9 @@ export class Library {
     return this.print.get(b)?.titles[n];
   }
 
+  /** The 1611 summary of a chapter — English, so shown only beside an English translation. */
   summaryOf(chapter: ChapterRef): string | undefined {
+    if (this.translation.translation.language !== 'en') return undefined;
     const [b, n] = chapter.split('.');
     return this.print.get(b)?.summaries[n];
   }

@@ -199,6 +199,15 @@ step with its verse — then their events, family, places and every verse that n
 stand above their Psalms and the Hebrew letters (*א ALEPH.*) over Psalm 119 — part of the King James
 text, taken word for word from eBible.org's public-domain KJV and checksum-tested like the chapters.
 Other translations print the titles inside verse 1, so they are shown only for the KJV.
+
+**Bibles in other languages.** South African languages sit on the shelf beside the English Bibles:
+isiZulu (Contemporary Zulu Bible 2024, CC BY-ND), isiXhosa (Appleyard 1902, public domain),
+Setswana (Moffat 1890, public domain) and isiNdebele (Biblica Open, CC BY-SA). *More languages*
+(chiShona, Chichewa, Kiswahili, Yorùbá, Igbo, Hausa, Português, Deutsch, Italiano, Hindi, Tiếng Việt)
+can be added to the shelf from the translation menu and downloaded for offline reading, about 4 MB
+each. Only openly licensed Bibles are taken, word for word, each with its copyright line
+(`scripts/pipeline/scripture_more.py`; `translations-excluded.json` lists what was not taken and why,
+including the Sesotho and Sepedi Bibles, which are not openly licensed).
 The words of Jesus are printed in red (KJV; a printing tradition from 1899, *Settings → Words of Jesus in
 red*): eBible's marking, checked letter for letter against our text before a span is taken. Each
 chapter opens with the 1611 translators' summary in its own spelling (*The creation of Heauen and
@@ -275,7 +284,7 @@ the whole connection graph is never loaded by the reader.
 
 | Suite | Checks |
 | --- | --- |
-| `scripture.test.ts` | canon config; ordinals; 1,189 checksums × 3 translations; verse counts; text files contain Scripture only; known verses; repairs; italic ranges; all 31,102 verses rebuilt from their wrapped runs |
+| `scripture.test.ts` | canon config; ordinals; 1,189 checksums × every translation; verse counts; text files contain Scripture only; known verses; repairs; italic ranges; all 31,102 verses rebuilt from their wrapped runs |
 | `supplementary.test.ts` | place certainty rules and UNKNOWN never drawn; every place and person span covers that name; no divine names or titles as people; “stated” family links name both; connections share their wording in both passages; level 1/2 only with “written/said…”/“fulfilled”; journeys name their destination and are explicit only between located places; timeline labels; genealogies quote every link and contain no loops; measurements quoted; original-language labelling |
 | `deep.test.ts` | Deep Made Simple: every quoted verse is the KJV’s exact words; every claim cites real verses with a level 1–4; places and people are named in the verses cited, words come from the original-language data; links keep their connection level; every story link is shown by the text; nothing past draft without a named reviewer |
 | `engine.test.ts` | search (phrases, filters, verbatim results, no invented results); reference parsing; state migration |

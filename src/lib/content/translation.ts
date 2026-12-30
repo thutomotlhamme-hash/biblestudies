@@ -28,6 +28,11 @@ export interface TranslationMeta {
   canon: string;
   normalisation: string;
   knownGaps?: string[];
+  /** 'za' South African languages (always offered), 'world' more languages (added by the reader). English when absent. */
+  group?: 'za' | 'world';
+  /** The language's own name (isiZulu) and its English name (Zulu). */
+  languageName?: string;
+  languageEnglish?: string;
   /** Filled from the translation's manifest once loaded. */
   checksums?: Record<string, string>;
   version?: string;
@@ -142,6 +147,18 @@ export class StaticFileTranslationAdapter implements TranslationAdapter {
 }
 
 export const TRANSLATIONS = translationsJson as TranslationMeta[];
+
+export const GROUPS: { id: 'en' | 'za' | 'world'; label: string }[] = [
+  { id: 'en', label: 'English' },
+  { id: 'za', label: 'South African languages' },
+  { id: 'world', label: 'More languages' },
+];
+export const groupOf = (t: TranslationMeta) => t.group ?? 'en';
+
+/** The Bibles on the reader's shelf: English and South African always, more languages once added. */
+export function shelf(added: string[], current?: string): TranslationMeta[] {
+  return TRANSLATIONS.filter((t) => t.group !== 'world' || added.includes(t.id) || t.id === current);
+}
 const adapters = new Map<string, TranslationAdapter>();
 
 export function getTranslation(id: string): TranslationAdapter {

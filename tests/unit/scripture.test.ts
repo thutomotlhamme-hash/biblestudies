@@ -53,8 +53,9 @@ describe.each(TRANSLATIONS.map((t) => [t.id]))('Scripture integrity: %s', (tr) =
     for (const b of BOOKS) {
       const f = json<Record<string, unknown>>(`text/${tr}/${b.osis}.json`);
       const keys = Object.keys(f).sort();
-      // the KJV keeps its supplied words (italics); the BSB its Psalm titles, apart from verse 1
-      expect(keys).toEqual(tr === 'kjv' ? ['book', 'chapters', 'italics', 'translation'] : tr === 'bsb' && b.osis === 'Ps' ? ['book', 'chapters', 'titles', 'translation'] : ['book', 'chapters', 'translation']);
+      // the KJV keeps its supplied words (italics); others their Psalm titles apart from verse 1, where printed so (each checksummed)
+      const titled = !!(manifest as { titleChecksums?: Record<string, string> }).titleChecksums?.[b.osis];
+      expect(keys).toEqual(tr === 'kjv' ? ['book', 'chapters', 'italics', 'translation'] : titled ? ['book', 'chapters', 'titles', 'translation'] : ['book', 'chapters', 'translation']);
       for (const ch of f.chapters as string[][]) for (const v of ch) expect(v).not.toMatch(tr === 'kjv' ? /[<>{}[\]]|\s{2,}|^\s|\s$/ : /[<>{}]|\s{2,}|^\s|\s$/);
     }
   });
@@ -136,5 +137,39 @@ describe('Wrapping never changes a character', () => {
       );
     }
     expect(checked).toBe(31102);
+  });
+});
+
+describe('More languages: openly licensed only, each word for word', () => {
+  const all = json<{ id: string; group?: string; licence: string; copyright: string; languageName?: string }[]>('translations.json');
+  const more = all.filter((t) => t.group);
+  it('South African languages first: isiZulu, isiXhosa, Setswana, isiNdebele', () => {
+    expect(more.filter((t) => t.group === 'za').map((t) => t.id)).toEqual(['zul', 'xho1902', 'tsn1890', 'nde']);
+  });
+  it('every one is public domain or under a Creative Commons licence that allows sharing, with its copyright line', () => {
+    for (const t of more) {
+      expect(t.licence, t.id).toMatch(/^(Public domain|Creative Commons Attribution-(ShareAlike|NoDerivatives) 4\.0)/);
+      expect(t.copyright.length, t.id).toBeGreaterThan(10);
+      expect(t.languageName, t.id).toBeTruthy();
+    }
+  });
+  it('known verses are verbatim', () => {
+    expect(text('zul').get('John.3.16')).toBe('Ngokuba uNkulunkulu walithanda izwe kangaka, waze wanikela ngeNdodana yakhe ezelwe yodwa, ukuba yilowo nalowo okholwa yiyo angabhubhi, kodwa abe nokuphila okuphakade.');
+    expect(text('nde').get('John.3.16')).toBe('UNkulunkulu walithanda ilizwe kangaka waze wanikela iNdodana yakhe eyiyo yodwa ukuze kuthi loba ngubani okholwa kuyo angabhubhi, kodwa abe lokuphila okungapheliyo.');
+  });
+  it('every empty or moved verse is listed and few; one at a chapter end is explained', () => {
+    for (const t of more) {
+      const m = json<{ versification: { empty: string[]; moved: unknown[]; explained?: Record<string, string> } }>(`text/${t.id}/manifest.json`);
+      const empty = [...text(t.id)].filter(([, v]) => v === '').map(([r]) => r);
+      expect(empty, t.id).toEqual(m.versification.empty);
+      expect(empty.length, t.id).toBeLessThanOrEqual(40);
+      expect(m.versification.moved.length, t.id).toBeLessThanOrEqual(12);
+    }
+    const xho = json<{ versification: { explained: Record<string, string> } }>('text/xho1902/manifest.json');
+    expect(xho.versification.explained['2Kgs.11.21']).toMatch(/12:1/);
+  });
+  it('Bibles not taken are listed with the reason', () => {
+    const ex = json<{ id: string; reason: string }[]>('translations-excluded.json').map((e) => e.id);
+    for (const id of ['fraLSG', 'spaRV1909', 'beblia', 'za-bssa']) expect(ex).toContain(id);
   });
 });
